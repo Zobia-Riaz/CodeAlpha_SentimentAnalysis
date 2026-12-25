@@ -1,0 +1,53 @@
+review_id,source,text,demo_label,topic
+R001,Amazon,The headphones have excellent sound quality and battery life. I love them.,positive,product
+R002,Amazon,Fast delivery and great packaging. Works perfectly.,positive,delivery
+R003,Amazon,Amazing value for money; the build feels premium.,positive,product
+R004,Amazon,The camera quality is fantastic and photos look sharp.,positive,product
+R005,Amazon,Customer service was helpful and resolved my issue quickly.,positive,service
+R006,Amazon,Very comfortable and easy to use. Highly recommended.,positive,product
+R007,Amazon,The product exceeded my expectations. Wonderful purchase.,positive,product
+R008,Amazon,Good quality for the price and arrived earlier than expected.,positive,delivery
+R009,Amazon,Terrible quality. It stopped working after two days.,negative,product
+R010,Amazon,The package arrived damaged and customer support was unhelpful.,negative,delivery
+R011,Amazon,Battery life is awful and the device keeps overheating.,negative,product
+R012,Amazon,Very disappointing purchase. I want a refund.,negative,product
+R013,Amazon,"Poor sound, uncomfortable fit, and not worth the price.",negative,product
+R014,Amazon,The item was missing parts and instructions were unclear.,negative,delivery
+R015,Amazon,It crashes constantly. This is a frustrating experience.,negative,product
+R016,Amazon,The material feels cheap and broke quickly.,negative,product
+R017,Amazon,It is an average product and does what it says.,neutral,product
+R018,Amazon,"The box contains the device, cable, and user guide.",neutral,delivery
+R019,Amazon,Delivery took four days. The product is black.,neutral,delivery
+R020,Amazon,The screen is 6 inches and has a standard resolution.,neutral,product
+R021,Social Media,I am so happy with the new public transport service!,positive,transport
+R022,Social Media,Our community event was inspiring and beautifully organised.,positive,community
+R023,Social Media,Great news: the local library is open on weekends now.,positive,education
+R024,Social Media,This update makes the app much faster. Fantastic work!,positive,technology
+R025,Social Media,Feeling hopeful about the new opportunities for students.,positive,education
+R026,Social Media,The city looks cleaner and safer this month. Thank you!,positive,community
+R027,Social Media,I am angry about the long delays and lack of communication.,negative,transport
+R028,Social Media,This app update is frustrating and full of bugs.,negative,technology
+R029,Social Media,The situation is heartbreaking. Families need support.,negative,community
+R030,Social Media,The service is unreliable and nobody responds to complaints.,negative,service
+R031,Social Media,I am worried about rising costs and fewer opportunities.,negative,economy
+R032,Social Media,Disappointed by the poor organisation of this event.,negative,community
+R033,Social Media,The meeting is scheduled for Monday at 10 am.,neutral,general
+R034,Social Media,The department published its annual report today.,neutral,general
+R035,Social Media,Registration closes at the end of this month.,neutral,education
+R036,Social Media,The new office is located beside the central market.,neutral,general
+R037,News,The new education programme will provide scholarships to thousands of students.,positive,education
+R038,News,Researchers report promising progress in affordable clean energy.,positive,technology
+R039,News,A new community health centre has opened to serve rural families.,positive,community
+R040,News,Officials announced improvements to public transport infrastructure.,positive,transport
+R041,News,The initiative is expected to create jobs and support local businesses.,positive,economy
+R042,News,The relief campaign delivered essential supplies to vulnerable households.,positive,community
+R043,News,Severe flooding has damaged homes and disrupted essential services.,negative,disaster
+R044,News,The report highlights a worrying rise in unemployment.,negative,economy
+R045,News,Residents criticised the poor response to the water shortage.,negative,public services
+R046,News,The investigation found serious safety failures at the facility.,negative,public services
+R047,News,Rising prices are putting additional pressure on low-income families.,negative,economy
+R048,News,The storm caused major disruption and left roads inaccessible.,negative,disaster
+R049,News,The ministry released the schedule for the upcoming consultation.,neutral,government
+R050,News,The report includes figures from the previous financial year.,neutral,economy
+R051,News,Officials are expected to meet representatives next week.,neutral,government
+R052,News,The project covers five districts across the province.,neutral,community
