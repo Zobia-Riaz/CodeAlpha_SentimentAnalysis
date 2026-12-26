@@ -6,15 +6,22 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 VADER = SentimentIntensityAnalyzer()
 
-# Transparent, beginner-friendly emotion keyword lexicon.
+# Transparent keyword emotion lexicon (extend it for your own domain).
 EMOTION_LEXICON = {
-    "joy": {"happy","love","excellent","amazing","wonderful","fantastic","great","hopeful","inspiring","delighted","glad","thankful","perfect","promising"},
-    "anger": {"angry","furious","annoyed","outraged","hate","unhelpful","failure","criticised","complaints"},
-    "sadness": {"sad","heartbreaking","disappointed","disappointing","poor","awful","terrible","frustrating","damage","disruption"},
-    "fear": {"afraid","fear","worried","worrying","unsafe","risk","threat","concerned"},
-    "surprise": {"surprised","unexpected","wow","astonishing","exceeded"},
-    "trust": {"reliable","helpful","support","safe","quality","resolved","thank","improvements"},
+    "joy": {"happy","happiness","love","loved","loves","excellent","amazing","awesome","wonderful","fantastic","great",
+            "fun","enjoy","enjoyed","delighted","glad","thankful","perfect","excited","beautiful","yay","pleased"},
+    "anger": {"angry","anger","furious","annoyed","annoying","outraged","outrage","hate","hated","mad","rage",
+              "frustrated","frustrating","unhelpful","complaint","complaints","ridiculous"},
+    "sadness": {"sad","sadness","cry","crying","heartbreaking","disappointed","disappointing","disappointment",
+                "depressed","miss","lost","loss","sorry","unhappy","grief","hurt"},
+    "fear": {"afraid","fear","fears","scared","scary","worried","worry","worrying","unsafe","risk","threat",
+             "concerned","danger","dangerous","nervous","panic","terror"},
+    "surprise": {"surprised","surprise","surprising","unexpected","unexpectedly","wow","astonishing","shocked",
+                 "shocking","exceeded","omg","unbelievable"},
+    "trust": {"reliable","helpful","support","trust","trusted","safe","quality","resolved","recommend",
+              "recommended","dependable","solid","honest"},
 }
+NEGATORS = {"not", "no", "never", "nothing", "without", "hardly", "cannot"}
 
 def clean_text(text: str) -> str:
     """Normalize whitespace and remove URLs; retain punctuation for VADER."""
@@ -27,8 +34,13 @@ def clean_text(text: str) -> str:
 def detect_emotion(text: str) -> str:
     """Return the emotion with the highest lexicon hit count, or 'no clear emotion'."""
     tokens = re.findall(r"[a-z']+", clean_text(text).lower())
-    counts = {emotion: sum(token in words for token in tokens)
-              for emotion, words in EMOTION_LEXICON.items()}
+    counts = dict.fromkeys(EMOTION_LEXICON, 0)
+    for i, token in enumerate(tokens):
+        # "not happy" must not count as joy.
+        if any(t in NEGATORS or t.endswith("n't") for t in tokens[max(0, i - 2):i]):
+            continue
+        for emotion, words in EMOTION_LEXICON.items():
+            counts[emotion] += token in words
     best = max(counts, key=counts.get)
     return best if counts[best] > 0 else "no clear emotion"
 

@@ -22,10 +22,10 @@ st.divider()
 
 with st.sidebar:
     st.header("⚙️ Data controls")
-    st.write("Upload a CSV with **text** and **source** columns, or use the included demo data.")
+    st.write("Upload a CSV with **text** and **source** columns, or use the included real research dataset.")
     uploaded = st.file_uploader("Upload CSV", type=["csv"])
-    use_demo = st.toggle("Use demonstration dataset", value=uploaded is None)
-    st.caption("Demo records are illustrative examples, not scraped or real customer data.")
+    use_demo = st.toggle("Use included dataset", value=uploaded is None)
+    st.caption("Amazon, tweet and news snippets published with the VADER paper (MIT licence).")
     st.divider()
     st.markdown("**Analysis method**")
     st.write("VADER lexicon-based sentiment scoring + a transparent keyword emotion lexicon.")
@@ -37,14 +37,16 @@ if uploaded is not None and not use_demo:
         st.error(f"Could not read the uploaded CSV: {exc}")
         st.stop()
 else:
-    raw = pd.read_csv(ROOT / "data" / "sample_reviews.csv")
+    raw = pd.read_csv(ROOT / "data" / "real_texts.csv")
 
 if not {"text", "source"}.issubset(raw.columns):
     st.error("Your CSV needs at least two columns named `text` and `source`.")
     st.stop()
 
+cached_analysis = st.cache_data(analyze_dataframe)
+
 try:
-    data = analyze_dataframe(raw)
+    data = cached_analysis(raw)
 except Exception as exc:
     st.error(str(exc))
     st.stop()
@@ -73,22 +75,23 @@ with left:
     fig = px.pie(counts, names="Sentiment", values="Count", hole=.48,
                  color="Sentiment", color_discrete_map={"Positive":"#16a34a","Neutral":"#64748b","Negative":"#dc2626"})
     fig.update_layout(margin=dict(t=10,b=10,l=10,r=10), legend_title="")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 with right:
     st.subheader("Sentiment by source")
     by_source = filtered.groupby(["source","sentiment"]).size().reset_index(name="Count")
     fig = px.bar(by_source, x="source", y="Count", color="sentiment", barmode="group",
                  color_discrete_map={"Positive":"#16a34a","Neutral":"#64748b","Negative":"#dc2626"})
     fig.update_layout(xaxis_title="", yaxis_title="Records", legend_title="Sentiment")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 left,right = st.columns(2)
 with left:
     st.subheader("Emotion patterns")
-    emotions = filtered["emotion"].value_counts().rename_axis("Emotion").reset_index(name="Count")
+    st.caption(f'{(filtered.emotion == "no clear emotion").mean():.0%} of texts have no emotion keyword and are not shown.')
+    emotions = filtered.loc[filtered.emotion != "no clear emotion", "emotion"].value_counts().rename_axis("Emotion").reset_index(name="Count")
     fig = px.bar(emotions, x="Emotion", y="Count", color="Emotion")
     fig.update_layout(showlegend=False, xaxis_title="", yaxis_title="Records")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 with right:
     st.subheader("Average sentiment score by source")
     avg = filtered.groupby("source", as_index=False)["compound"].mean()
@@ -96,7 +99,7 @@ with right:
                  range_color=[-1,1])
     fig.add_hline(y=0, line_dash="dash", line_color="gray")
     fig.update_layout(xaxis_title="", yaxis_title="Mean VADER compound score")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.subheader("🔎 Try live text analysis")
 user_text = st.text_area("Enter a review, post or news headline", placeholder="Example: The service was excellent and the staff were very helpful.")
@@ -110,7 +113,7 @@ if st.button("Analyze text", type="primary", disabled=not user_text.strip()):
 
 st.subheader("📋 Analyzed records")
 display_cols = [c for c in ["source","text","sentiment","compound","emotion"] if c in filtered.columns]
-st.dataframe(filtered[display_cols], use_container_width=True, hide_index=True)
+st.dataframe(filtered[display_cols], width="stretch", hide_index=True)
 csv = filtered.to_csv(index=False).encode("utf-8")
 st.download_button("⬇️ Download analyzed CSV", csv, "sentiment_analysis_results.csv", "text/csv")
 
